@@ -44,11 +44,9 @@ MVC with service layer. Entry point: `index.php` → `RoutesManagement`. Routing
 
 ## Conventions
 
-- PHP 7.2+ features: object type hints, return type declarations, abstract method overrides.
+- Target PHP 7.2 (`composer.json` requires `>=7.2`): no syntax from later versions (typed properties, arrow functions, PHP 8 features). Type hints and return types are allowed; the existing code uses none.
 - All DB queries use PDO prepared statements — never interpolate user input into SQL.
-- Frontend assets in `resources/`; vendor libraries committed in `resources/plugins/`.
 - Commit messages follow [these conventions](https://github.com/rios0rios0/guide/wiki/Git-Flow): `type(SCOPE): message` in simple past tense (e.g. `chore(bump): bumped version to 0.4.1`).
-- `CHANGELOG.md` follows [Keep a Changelog](https://keepachangelog.com/).
 
 ## CI
 
