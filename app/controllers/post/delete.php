@@ -10,9 +10,9 @@ if ($session->logged()) {
 	$id_post = isset($_POST["id"]) ? $_POST["id"] : "";
 	//
 	if ($id_post !== "") {
-		$sql = "DELETE P FROM post AS P WHERE P.id = :id_post";
+		$sql = "DELETE P FROM post AS P WHERE P.id = :id_post AND P.id_user = :id_user";
 		$query = $conn->prepare($sql);
-		$query->execute(array(':id_post' => $id_post));
+		$query->execute(array(':id_post' => $id_post, ':id_user' => $session->user->id));
 		if ($query->rowCount() > 0) {
 			$out["message"] = "Successful deleted post.";
 		} else {

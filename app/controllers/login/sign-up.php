@@ -25,7 +25,7 @@ if ($session->logged()) {
 				$username = trim(strtolower($firstName . $lastName)) . rand(0, 100);
 				$sql = "INSERT INTO user (username, password, email, photo) VALUES (:username, :password, :email, :photo)";
 				$query = $conn->prepare($sql);
-				$query->execute(array(':username' => $username, ':password' => $password, ':email' => $email, ':photo' => $photo));
+				$query->execute(array(':username' => $username, ':password' => password_hash($password, PASSWORD_DEFAULT), ':email' => $email, ':photo' => $photo));
 				if ($query->rowCount() > 0) {
 					$out["message"] = "Sign Up successful. Your username is <strong>" . htmlspecialchars($username, ENT_QUOTES, 'UTF-8') . "</strong>.";
 				} else {

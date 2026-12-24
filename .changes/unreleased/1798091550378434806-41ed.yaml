@@ -1,0 +1,3 @@
+kind: 'Security'
+body: 'fixed scripts in posts, comments, user names and photo addresses running in the browsers of other users: they now show as the text that was typed, so HTML tags no longer format a post or a comment, and posts keep their line breaks'
+time: '2026-12-24T05:52:30.378326041Z'

@@ -1,0 +1,4 @@
+kind: 'Security'
+body: '**BREAKING CHANGE:** stopped sending the password and the e-mail address of every author to the browsers that show their posts and comments, and stored passwords as hashes instead of plain text: passwords in databases created earlier no longer work, so import `db/2019051802_usocial.sql` again, which replaces all data'
+breaking: true
+time: '2026-12-24T05:52:30.370203632Z'

@@ -8,23 +8,21 @@ let Posts = new Vue({
 	components: {
 		"post": {
 			data: function () {
-				return {
+				// `content` comes as JSON in a plain attribute, because Vue runs the value of a bound one as code
+				return Object.assign({
 					uuid: `post-uuid-${this.$parent.$data.uuid++}`,
 					comment_form: {
 						html_text: ""
 					}
-				}
+				}, JSON.parse(this.content));
 			},
 			props: {
 				"id": Number,
-				"text": String,
+				"content": String,
 				"created": String,
-				"photo": String,
 				"liked": Boolean,
 				"nLikes": Number,
 				"nComments": Number,
-				"user": Object,
-				"comments": Object,
 				"canLike": Boolean,
 				"canDelete": Boolean
 			},
@@ -42,7 +40,7 @@ let Posts = new Vue({
 				"           </div>" +
 				"           <div class='col-sm-10'>" +
 				"               <div class='bubble'>" +
-				"                   <div class='pointer'><p v-html='text'></p></div>" +
+				"                   <div class='pointer'><p>{{ text }}</p></div>" +
 				"                   <div class='pointer-border text-center'>" +
 				"                       <img v-bind:src='photo' class='post-img' alt=''>" +
 				"                   </div>" +
@@ -63,7 +61,7 @@ let Posts = new Vue({
 				"                   <div v-for='comment in comments' class='comment'>" +
 				"                       <a v-bind:href='comment.user.url' class='comment-avatar pull-left'>" +
 				"                           <img v-bind:src='comment.user.photo' alt=''></a>" +
-				"                       <div class='comment-text'><p v-html='render_html(comment.html_text)'></p></div>" +
+				"                       <div class='comment-text'><p>{{ decode_text(comment.html_text) }}</p></div>" +
 				"                   </div>" +
 				"                   <div class='clearfix'></div>" +
 				"               </div>" +
@@ -125,8 +123,8 @@ let Posts = new Vue({
 							}
 						});
 				},
-				render_html: function ($html_encoded) {
-					return atob($html_encoded);
+				decode_text: function ($text_encoded) {
+					return atob($text_encoded);
 				},
 				render_like_text: function () {
 					return (JSON.parse(this.liked) ? "<strong>Dislike</strong>" : "Like");
