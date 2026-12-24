@@ -1,0 +1,3 @@
+kind: 'Security'
+body: 'upgraded the bundled Bootstrap to 3.4.1, Vue.js to 2.7.16, jQuery to 3.8.0 and Axios to 1.22.0, whose previous releases had known cross-site scripting, prototype pollution and denial-of-service flaws, and removed the sources, tests and development builds of the bundled libraries, which no page loads'
+time: '2026-12-24T04:05:28.745713815Z'
