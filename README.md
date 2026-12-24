@@ -27,7 +27,13 @@ The application hardcodes its base path as `/USocial-Network` and builds URLs wi
 
 ## Usage
 
-Open `http://localhost/USocial-Network/` (or your server's equivalent) to register an account and start using the social network features.
+Open `http://localhost/USocial-Network/` (or your server's equivalent) to register an account and start using the social network features, or sign in with a sample account:
+
+| Username | Password |
+|----------|----------|
+| `alicesample1` | `sample-password` |
+
+The 14 sample accounts are made up and share that password, so do not load the dump on a server that others can reach.
 
 ## Contributing
 

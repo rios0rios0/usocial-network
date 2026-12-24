@@ -145,6 +145,8 @@ Beyond `composer lint` (PHP syntax checking) the pipeline runs security scanning
 - Target **PHP 7.2** (`composer.json` requires `>=7.2`): no syntax from later versions (typed properties, arrow functions, PHP 8 features). Type hints and return types are allowed; the existing code uses none.
 - Keep controllers thin — delegate logic to service classes.
 - Use PDO prepared statements for all database queries; never interpolate user input directly into SQL.
+- Passwords are stored with `password_hash()` and checked with `password_verify()`; only `login.php` reads them. Send a page only the fields it shows, never a whole user record: see `$content` in `app/views/fragments/panel-posts.php`.
+- What users type (names, photo addresses, posts, comments) is shown as text: `htmlspecialchars($value, ENT_QUOTES, 'UTF-8')` in the views, `{{ }}` and never `v-html` in the components. The contents of `.posts` and `.users` are also Vue templates, where Vue runs the `{{ }}` and `v-bind:` values that PHP prints, even escaped ones: print such a value in a plain attribute, or inside an element with `v-pre`.
 - Frontend scripts and styles live in `resources/`; vendor/plugin files are placed in `resources/plugins/<library>-<version>/` and committed to the repository. Keep only what `app/views/layouts/default.php` loads there: the minified build, the fonts and source maps it refers to, and the licence.
 ## Common Tasks
 

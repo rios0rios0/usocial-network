@@ -7,7 +7,7 @@
 					<div class="form-group">
 						<label for="username">Username</label>
 						<input type="text" class="form-control" id="username" name="username"
-						       placeholder="Ex.: rios0rios0" value="<?= htmlspecialchars($this->search->username, ENT_QUOTES, 'UTF-8') ?>">
+						       placeholder="Ex.: alicesample1" value="<?= htmlspecialchars($this->search->username, ENT_QUOTES, 'UTF-8') ?>">
 					</div>
 					<button type="submit" class="btn btn-default">Search</button>
 				</form>
@@ -19,8 +19,9 @@
 			foreach ($this->users as $user) {
 				?>
 				<div class="row user-row text-center">
-					<div class="col-md-3">
-						<img src="<?= $user->photo ?>" class="img-thumbnail" alt="">
+					<?php // `v-pre`: without it, Vue would run the {{ }} that somebody put in a user name ?>
+					<div class="col-md-3" v-pre>
+						<img src="<?= htmlspecialchars($user->photo, ENT_QUOTES, 'UTF-8') ?>" class="img-thumbnail" alt="">
 						<div class="text-center">
 							<?= htmlspecialchars($user->username, ENT_QUOTES, 'UTF-8') ?>
 							<?php

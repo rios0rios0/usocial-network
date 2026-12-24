@@ -1,0 +1,3 @@
+kind: 'Security'
+body: 'fixed any signed-in user being able to delete the posts of others'
+time: '2026-12-24T05:52:30.385613386Z'

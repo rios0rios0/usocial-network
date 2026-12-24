@@ -1,0 +1,3 @@
+kind: 'Changed'
+body: 'replaced the accounts in the sample databases with made-up ones, whose login is in `README.md`, and the pictures of the sample posts, whose site no longer answers, with one that comes with the application'
+time: '2026-12-24T05:52:30.390786056Z'

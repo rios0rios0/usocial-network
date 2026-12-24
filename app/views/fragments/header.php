@@ -37,7 +37,7 @@
 	} else {
 	?>
 		<div>
-			<h1 class="text-center">Welcome, <?= $this->session->user->username ?>!</h1>
+			<h1 class="text-center">Welcome, <?= htmlspecialchars($this->session->user->username, ENT_QUOTES, 'UTF-8') ?>!</h1>
 			<br>
 		</div>
 		<?php

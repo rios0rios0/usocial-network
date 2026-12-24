@@ -3,6 +3,10 @@
 	height: 100px !important;
 }
 
+.pointer p {
+	white-space: pre-wrap;
+}
+
 .col-centered {
 	display: inline-block !important;
 	float: none !important;

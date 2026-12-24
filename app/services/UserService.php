@@ -14,7 +14,6 @@ class UserService
 		$sql = "SELECT
 					U.id,
        				U.username,
-       				U.password,
        				U.email,
        				U.photo
 				FROM user AS U

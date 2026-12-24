@@ -19,11 +19,13 @@ if ($session->logged()) {
 		$out["error"] = true;
 		$out["message"] = "Password is required.";
 	} else {
-		$sql = "SELECT U.id, U.username FROM user AS U WHERE U.username=:username AND U.password=:password";
+		$sql = "SELECT U.id, U.username, U.password FROM user AS U WHERE U.username=:username";
 		$query = $conn->prepare($sql);
-		$query->execute(array(':username' => $username, ':password' => $password));
-		if ($query->rowCount() > 0) {
-			$session->user = $query->fetchObject();
+		$query->execute(array(':username' => $username));
+		$user = $query->fetchObject();
+		if ($user && password_verify($password, $user->password)) {
+			unset($user->password);
+			$session->user = $user;
 			$session->logged_user = true;
 			$out["message"] = "Login successful.";
 		} else {

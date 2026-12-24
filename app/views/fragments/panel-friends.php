@@ -9,7 +9,7 @@
 				?>
 				<li>
 					<a href="<?= $user->url ?>"
-					   class="thumbnail"><img src="<?= $user->photo ?>" alt=""></a>
+					   class="thumbnail"><img src="<?= htmlspecialchars($user->photo, ENT_QUOTES, 'UTF-8') ?>" alt=""></a>
 				</li>
 				<?php
 			}
