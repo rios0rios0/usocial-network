@@ -46,6 +46,7 @@ MVC with service layer. Entry point: `index.php` → `RoutesManagement`. Routing
 
 - Target PHP 7.2 (`composer.json` requires `>=7.2`): no syntax from later versions (typed properties, arrow functions, PHP 8 features). Type hints and return types are allowed; the existing code uses none.
 - All DB queries use PDO prepared statements — never interpolate user input into SQL.
+- `resources/plugins/<library>-<version>/` holds only what `app/views/layouts/default.php` loads, copied unchanged from the npm package: the minified build, the fonts and source maps it refers to, and the licence. CodeQL skips minified files, so a clean scan says nothing about them: check the advisories of a release before adding or upgrading it.
 - Commit messages follow [these conventions](https://github.com/rios0rios0/guide/wiki/Git-Flow): `type(SCOPE): message` in simple past tense (e.g. `chore(bump): bumped version to 0.4.1`).
 
 ## CI

@@ -49,8 +49,8 @@ usocial-network/
 | Language | PHP 7.2+ |
 | Database | MySQL (via PDO) |
 | Frontend | HTML5 |
-| CSS Framework | Bootstrap 3.3.7, Font Awesome 4.7.0 |
-| JavaScript | Vue.js 2.5.9, jQuery 1.11.2, Axios 0.12.0 |
+| CSS Framework | Bootstrap 3.4.1, Font Awesome 4.7.0 |
+| JavaScript | Vue.js 2.7.16, jQuery 3.8.0, Axios 1.22.0 |
 | Web Server | Apache, Nginx, or PHP built-in server |
 | Package Manager | Composer (`composer.json` defines `lint`/`test` scripts only — no runtime PHP deps); no npm |
 
@@ -111,11 +111,11 @@ There are no runtime dependencies to install. `composer.json` declares only the 
 **PHP**: Built-in PDO with `pdo_mysql` driver (must be enabled in `php.ini`).
 
 **Bundled frontend libraries** (in `resources/plugins/`):
-- Bootstrap 3.3.7
+- Bootstrap 3.4.1
 - Font Awesome 4.7.0
-- Vue.js 2.5.9
-- jQuery 1.11.2
-- Axios 0.12.0
+- Vue.js 2.7.16
+- jQuery 3.8.0
+- Axios 1.22.0
 
 ## CI/CD Pipeline
 
@@ -145,7 +145,7 @@ Beyond `composer lint` (PHP syntax checking) the pipeline runs security scanning
 - Target **PHP 7.2** (`composer.json` requires `>=7.2`): no syntax from later versions (typed properties, arrow functions, PHP 8 features). Type hints and return types are allowed; the existing code uses none.
 - Keep controllers thin — delegate logic to service classes.
 - Use PDO prepared statements for all database queries; never interpolate user input directly into SQL.
-- Frontend scripts and styles live in `resources/`; vendor/plugin files are placed in `resources/plugins/` and committed to the repository.
+- Frontend scripts and styles live in `resources/`; vendor/plugin files are placed in `resources/plugins/<library>-<version>/` and committed to the repository. Keep only what `app/views/layouts/default.php` loads there: the minified build, the fonts and source maps it refers to, and the licence.
 ## Common Tasks
 
 ### Add a new page/route

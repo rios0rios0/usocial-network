@@ -5,14 +5,14 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Unknown Social Network</title>
-	<link rel="stylesheet" href="<?= RoutesManagement::base_url() ?>resources/plugins/bootstrap-3.3.7/css/bootstrap.min.css">
+	<link rel="stylesheet" href="<?= RoutesManagement::base_url() ?>resources/plugins/bootstrap-3.4.1/css/bootstrap.min.css">
 	<link rel="stylesheet" href="<?= RoutesManagement::base_url() ?>resources/plugins/font-awesome-4.7.0/css/font-awesome.min.css">
 	<link rel="stylesheet" href="<?= RoutesManagement::base_url() ?>resources/styles/template.css">
 	<link rel="stylesheet" href="<?= RoutesManagement::base_url() ?>resources/styles/custom.css">
-	<script type="text/javascript" src="<?= RoutesManagement::base_url() ?>resources/plugins/jquery-1.11.2/package/dist/jquery.min.js"></script>
-	<script type="text/javascript" src="<?= RoutesManagement::base_url() ?>resources/plugins/bootstrap-3.3.7/js/bootstrap.min.js"></script>
-	<script type="text/javascript" src="<?= RoutesManagement::base_url() ?>resources/plugins/vue-2.5.9/package/dist/vue.min.js"></script>
-	<script type="text/javascript" src="<?= RoutesManagement::base_url() ?>resources/plugins/axios-0.12.0/package/dist/axios.min.js"></script>
+	<script type="text/javascript" src="<?= RoutesManagement::base_url() ?>resources/plugins/jquery-3.8.0/package/dist/jquery.min.js"></script>
+	<script type="text/javascript" src="<?= RoutesManagement::base_url() ?>resources/plugins/bootstrap-3.4.1/js/bootstrap.min.js"></script>
+	<script type="text/javascript" src="<?= RoutesManagement::base_url() ?>resources/plugins/vue-2.7.16/package/dist/vue.min.js"></script>
+	<script type="text/javascript" src="<?= RoutesManagement::base_url() ?>resources/plugins/axios-1.22.0/package/dist/axios.min.js"></script>
 	<script type="text/javascript" src="<?= RoutesManagement::base_url() ?>resources/scripts/custom.js"></script>
 	<script type="text/javascript">
 		let base_url = "<?= RoutesManagement::base_url() ?>";
