@@ -22,6 +22,19 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-30
+
+### Changed
+
+- replaced the accounts in the sample databases with made-up ones, whose login is in `README.md`, and the pictures of the sample posts, whose site no longer answers, with one that comes with the application
+
+### Security
+
+- **BREAKING CHANGE:** stopped sending the password and the e-mail address of every author to the browsers that show their posts and comments, and stored passwords as hashes instead of plain text: passwords in databases created earlier no longer work, so import `db/2019051802_usocial.sql` again, which replaces all data
+- fixed any signed-in user being able to delete the posts of others
+- fixed scripts in posts, comments, user names and photo addresses running in the browsers of other users: they now show as the text that was typed, so HTML tags no longer format a post or a comment, and posts keep their line breaks
+- upgraded the bundled Bootstrap to 3.4.1, Vue.js to 2.7.16, jQuery to 3.8.0 and Axios to 1.22.0, whose previous releases had known cross-site scripting, prototype pollution and denial-of-service flaws, and removed the sources, tests and development builds of the bundled libraries, which no page loads
+
 ## [0.5.0] - 2026-12-23
 
 ### Added
