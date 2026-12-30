@@ -157,11 +157,9 @@ Beyond `composer lint` (PHP syntax checking) the pipeline runs security scanning
 3. Create the corresponding view template in `app/views/` and render it via `ViewsManagement`.
 4. Put business logic and DB access in a service in `app/services/`.
 
-### Add a database migration
+### Change the database schema
 
-1. Create a new `.sql` file in `db/` with the next sequential timestamp prefix (e.g. `2019051803_usocial.sql`).
-2. Write re-runnable SQL where MySQL allows it (`CREATE TABLE IF NOT EXISTS`); MySQL has no `ADD COLUMN IF NOT EXISTS` (that is MariaDB syntax).
-3. Apply it locally: `mysql -u root -p usocial < db/<filename>.sql`.
+Setup loads only the newest `db/*.sql` file, and each one is a full `mysqldump` snapshot (see "Database setup"). Ship a schema change as a new full snapshot (schema plus seed rows) with the next sequential prefix (e.g. `2019051803_usocial.sql`), never as an incremental script. Update the file name wherever the docs give the load command: `README.md`, `CONTRIBUTING.md`, `AGENTS.md`, this file, and `.github/skills/code-review/SKILL.md`.
 
 ### Troubleshooting
 

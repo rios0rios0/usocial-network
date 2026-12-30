@@ -8,12 +8,11 @@
         <img src="https://img.shields.io/github/actions/workflow/status/rios0rios0/usocial-network/default.yaml?branch=main&style=for-the-badge&logo=github" alt="Build Status"/></a>
 </p>
 
-An unknown social network application built with PHP **7.2**, leveraging modern language features such as Object Type Hint, Abstract Function Override, and others.
+An unknown social network application built with plain PHP **7.2**, with no framework.
 
 ## Features
 
 - Social networking functionality built with PHP 7.2
-- Modern PHP features including object type hints and abstract function overrides
 - Template forked from: [bootstrap-social-network-template](https://github.com/fresh5447/bootstrap-social-network-template)
 
 ## Installation
