@@ -73,7 +73,7 @@ them before the generic ones.
 - **Routing is filesystem-based**, so a path segment reaching a `require`/`include` is a local-file-inclusion risk. Whitelist the resolvable controllers rather than trusting the URL.
 - **Database credentials come from environment variables** (`DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`) with the fallbacks in `DatabaseConnection.php` — a real credential committed as a fallback is a Critical finding. `.env` is never committed.
 - **File uploads under `resources/`** need a type and size check and must not be executable from the web root.
-- **Migrations are ordered, dated SQL files in `db/`** — a schema change without one leaves every other environment broken.
+- **A schema change ships as a new full snapshot in `db/`** (the next dated `*_usocial.sql`, a complete `mysqldump`, not an incremental script) — setup loads only the newest file, so a schema change without one, or an incremental file in its place, leaves every other environment broken.
 - **`composer.lock` stays committed** even with an empty package set; the CI `composer-audit` step depends on it.
 - Authorisation is checked per action, not only in the view: hiding a link is not access control.
 
